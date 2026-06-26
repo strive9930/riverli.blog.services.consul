@@ -1,0 +1,6 @@
+@RiverLi.Blog.Services.Consul.Api_HostAddress = http://localhost:5051
+
+GET {{RiverLi.Blog.Services.Consul.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
