@@ -17,7 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\riverli.blog.infrastructure.shared\RiverLi.Blog.Infrastructure.Shared.csproj" />
+    <!-- ⚠️ 原为 ProjectReference(..\..\riverli.blog.infrastructure.shared)，为兼容 Docker 构建改为 NuGet 包引用 -->
+    <PackageReference Include="RiverLi.Blog.Infrastructure.Shared" Version="1.0.3" />
+    <!-- 以下为解决方案内项目引用，Docker 构建时需一并 COPY 其 .csproj -->
     <ProjectReference Include="..\RiverLi.Blog.Services.Consul.Application\RiverLi.Blog.Services.Consul.Application.csproj" />
     <ProjectReference Include="..\RiverLi.Blog.Services.Consul.Infrastructure\RiverLi.Blog.Services.Consul.Infrastructure.csproj" />
   </ItemGroup>
