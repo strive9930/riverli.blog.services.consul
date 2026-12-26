@@ -70,6 +70,8 @@ public class  Program
         builder.Services.AddMediatR(cfg =>
         {
             cfg.RegisterServicesFromAssembly(typeof(CreateConfigItemHandler).Assembly);
+            // 校验管道：此前只注册校验器未挂管道，校验不执行（2026-12-27 补齐）
+            cfg.AddOpenBehavior(typeof(RiverLi.Blog.Services.Consul.Application.Common.Behaviors.ValidationBehavior<,>));
         });
 
         // FluentValidation 自动扫描注册

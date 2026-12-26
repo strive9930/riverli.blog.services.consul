@@ -6,6 +6,7 @@ using RiverLi.Blog.Services.Consul.Application.Features.ConfigGroups.Queries;
 
 namespace RiverLi.Blog.Services.Consul.Api.Controllers;
 
+// 配置组读接口含配置项详情，全部需登录（JWT），禁止匿名；只验登录、不验管理员角色/权限。
 [Route("api/consul/configgroup")]
 public class ConfigGroupController : BaseApiController
 {
@@ -13,7 +14,7 @@ public class ConfigGroupController : BaseApiController
     /// 列出所有配置组
     /// </summary>
     [HttpGet]
-    [AllowAnonymous]
+    [Authorize]
     public async Task<IActionResult> GetAll([FromQuery] string env = "dev")
     {
         return await ExecuteQuery(new GetConfigGroupsQuery(env));
@@ -23,7 +24,7 @@ public class ConfigGroupController : BaseApiController
     /// 获取配置组详情（含包含的配置项）
     /// </summary>
     [HttpGet("{groupName}")]
-    [AllowAnonymous]
+    [Authorize]
     public async Task<IActionResult> GetDetail(string groupName, [FromQuery] string env = "dev")
     {
         return await ExecuteQuery(new GetConfigGroupDetailQuery(groupName, env));
